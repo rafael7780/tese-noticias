@@ -25,7 +25,7 @@ class PipelineTests(unittest.TestCase):
             source=p/"source.csv"
             entries=[
                 {"ID":"P001","Fonte":"ECO","Título":"Emprego e IA","URL":"https://eco.sapo.pt/a/?utm_source=a","Data de publicação":"2025-01-03","Ano":"2025","Tipo/formato":"Notícia"},
-                {"ID":"P002","Fonte":"RTP","Título":"Emprego e IA","URL":"https://rtp.pt/b","Data de publicação":"","Ano":"2025","Tipo/formato":"Áudio","Grupo de estudo/evento":"","Direitos de mineração":"Por confirmar"},
+                {"ID":"P002","Fonte":"RTP","Título":"Emprego e IA","URL":"https://rtp.pt/b","Data de publicação":"","Ano":"2025","Tipo/formato":"Áudio"},
             ]
             with source.open("w",encoding="utf-8",newline="") as fh:
                 writer=csv.DictWriter(fh,fieldnames=FIELDS)
