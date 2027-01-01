@@ -1,0 +1,2 @@
+# A primeira fase usa apenas a biblioteca padrão do Python (>= 3.10).
+# Bibliotecas de NLP e visualização serão adicionadas quando aprovadas.
