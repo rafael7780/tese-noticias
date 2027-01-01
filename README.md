@@ -69,6 +69,22 @@ O catálogo `data/raw/catalogo_candidatos_127.csv` contém apenas as colunas des
 - Não divulgo textos integrais protegidos por direitos de autor sem base legal ou autorização adequada.
 - Apresentarei conclusões sobre os **meios selecionados e a cobertura disponível**, não sobre toda a imprensa portuguesa.
 
+## Auditoria automática dos 127 links
+
+Para além do pipeline SQLite, implementei um programa separado de consulta aos metadados públicos das páginas:
+
+```bash
+python3 scripts/auditar_links.py
+```
+
+A execução do programa é acompanhada no workflow [Auditar automaticamente os 127 links](https://github.com/rafael7780/tese-noticias/actions). Guardei o resultado em [data/audits/auditoria_127.csv](data/audits/auditoria_127.csv) e um resumo em [reports/AUDITORIA_127.md](reports/AUDITORIA_127.md).
+
+Na primeira execução, os metadados de **123 URLs** estavam acessíveis e **4 URLs** devolveram bloqueio de acesso automático. Em **64 registos** a data técnica detetada coincidiu com a do catálogo, em **56** foram encontradas datas para análise posterior e em **3** verificaram-se divergências. Estas verificações não equivalem a confirmar a elegibilidade editorial ou os direitos de utilização dos textos. Registei exceções em [reports/EXCECOES_AUDITORIA_127.md](reports/EXCECOES_AUDITORIA_127.md).
+
+## Início da redação
+
+Preparei [o rascunho do Capítulo 1 — Introdução](docs/dissertacao/01_introducao_rascunho.md), em primeira pessoa, para discussão e revisão com os orientadores. Este texto ainda não contém resultados finais e será atualizado após a pesquisa bibliográfica e a definição do corpus.
+
 ## Próximos passos que pretendo executar
 
 1. Confirmar URLs, datas, formatos, elegibilidade e condições de utilização dos textos.
