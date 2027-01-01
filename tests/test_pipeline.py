@@ -4,9 +4,9 @@ import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
-from pipeline.core import normalize_url, normalize_title, parse_date, read_candidates, import_candidates, audit
+from pipeline.core import CATALOG_COLUMNS, normalize_url, normalize_title, parse_date, read_candidates, import_candidates, audit
 
-FIELDS=["ID","Fonte","Título","URL","Data de publicação","Ano","Tipo/formato","Grupo de estudo/evento","Direitos de mineração"]
+FIELDS=list(CATALOG_COLUMNS)
 
 class PipelineTests(unittest.TestCase):
     def test_normalize_url_tracking(self):
@@ -24,7 +24,7 @@ class PipelineTests(unittest.TestCase):
             p=Path(d)
             source=p/"source.csv"
             entries=[
-                {"ID":"P001","Fonte":"ECO","Título":"Emprego e IA","URL":"https://eco.sapo.pt/a/?utm_source=a","Data de publicação":"2025-01-03","Ano":"2025","Tipo/formato":"Notícia","Grupo de estudo/evento":"","Direitos de mineração":"Por confirmar"},
+                {"ID":"P001","Fonte":"ECO","Título":"Emprego e IA","URL":"https://eco.sapo.pt/a/?utm_source=a","Data de publicação":"2025-01-03","Ano":"2025","Tipo/formato":"Notícia"},
                 {"ID":"P002","Fonte":"RTP","Título":"Emprego e IA","URL":"https://rtp.pt/b","Data de publicação":"","Ano":"2025","Tipo/formato":"Áudio","Grupo de estudo/evento":"","Direitos de mineração":"Por confirmar"},
             ]
             with source.open("w",encoding="utf-8",newline="") as fh:
@@ -45,12 +45,29 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(summary["datas_confirmadas_por_verificacao_humana"],0)
             self.assertEqual(summary["alertas_por_tipo"]["TITULO_NORMALIZADO_REPETIDO"],2)
             self.assertTrue((p/"out/cobertura_por_ano.csv").exists())
+    def test_real_catalog_has_only_nine_columns_and_127_candidates(self):
+        csv_path=Path(__file__).resolve().parents[1]/"data/raw/catalogo_candidatos_127.csv"
+        with csv_path.open(encoding="utf-8-sig",newline="") as fh:
+            self.assertEqual(next(csv.reader(fh)),FIELDS)
+        self.assertEqual(len(read_candidates(csv_path)),127)
+
+    def test_extra_columns_are_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            src=Path(d)/"extra.csv"
+            with src.open("w",encoding="utf-8",newline="") as f:
+                w=csv.writer(f)
+                w.writerow(FIELDS+["Grupo de estudo/evento"])
+                w.writerow(["P1","RTP","","","Teste","https://rtp.pt/a","","","",""])
+            with self.assertRaises(ValueError):
+                read_candidates(src)
+
     def test_duplicate_id_blocked(self):
         with tempfile.TemporaryDirectory() as d:
             src=Path(d)/"bad.csv"
             with src.open("w",encoding="utf-8",newline="") as f:
                 w=csv.writer(f); w.writerow(FIELDS)
-                for _ in range(2):w.writerow(["P1","RTP","Teste","https://rtp.pt/a","","","","",""])
+                for _ in range(2):
+                    w.writerow(["P1","RTP","","","Teste","https://rtp.pt/a","","",""])
             with self.assertRaises(ValueError):
                 import_candidates(src,Path(d)/"base.sqlite")
 

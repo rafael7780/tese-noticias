@@ -10,7 +10,7 @@ O pipeline foi executado sobre o catálogo exploratório recebido (`data/raw/cat
 | Registos sem data completa | 56 |
 | Registos sem ano registado | 28 |
 | Formatos a rever (opinião/entrevista/premium/áudio/especial) | 12 |
-| Grupos de possíveis mesmos estudos/acontecimentos | 4 |
+| Grupos de mesmo estudo/evento | Não contabilizados: coluna removida do catálogo |
 | Datas comprovadas por auditoria humana | 0 |
 | Elegibilidades confirmadas | 0 |
 | Direitos de mineração confirmados | 0 |
@@ -18,6 +18,6 @@ O pipeline foi executado sobre o catálogo exploratório recebido (`data/raw/cat
 
 **Interpretação:** não são 127 notícias validadas. Os números indicam o estado do levantamento e as prioridades de revisão. As 11 designações de fonte podem incluir subdivisões do mesmo meio (por exemplo, RTP/RTP Mundo e DN/Dinheiro Vivo) e deverão ser normalizadas mediante decisão fundamentada.
 
-Os 4 grupos de evento sugerem **verificar possível conteúdo repetido**, mas não implicam que existam 4 duplicados. O programa não eliminou nenhum artigo.
+A coluna `Grupo de estudo/evento` e todas as colunas seguintes foram eliminadas do CSV por pedido do investigador. A deteção automática passa a considerar apenas coincidências de URL ou título normalizado; notícias diferentes sobre um mesmo acontecimento exigem inspeção manual. O programa não eliminou nenhum artigo.
 
 Reproduzir: `python3 -m pipeline.cli tudo`.

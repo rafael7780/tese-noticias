@@ -8,10 +8,10 @@
 
 ## O que já faz este projeto
 
-- Importa o catálogo de 127 notícias **sem bibliotecas externas**, usando apenas Python 3.10+.
+- Importa o catálogo de 127 notícias e **9 colunas**, sem bibliotecas externas, usando apenas Python 3.10+.
 - Cria uma base **SQLite**, com tabelas `artigos`, `paragrafos` e `anotacoes`.
 - Preserva anotações já introduzidas ao atualizar metadados de artigos existentes.
-- Identifica datas em falta, formatos a rever, URLs ou títulos repetidos e possíveis referências ao mesmo estudo/evento.
+- Identifica datas em falta, formatos a rever e coincidências de URLs ou títulos. A revisão de notícias sobre o mesmo evento continua a exigir comparação humana.
 - Calcula cobertura exploratória **por fonte × ano** e **por fonte × mês**.
 - Gera CSVs de revisão manual e JSON de resumo, sem declarar os textos verificados.
 - Inclui testes automatizados para as operações principais.
@@ -46,7 +46,7 @@ outputs/grupos_possiveis_duplicados.csv
 outputs/resumo_auditoria.json
 ```
 
-**Não é necessário instalar pandas neste primeiro passo.** O catálogo original está em `data/raw/catalogo_candidatos_127.csv`.
+**Não é necessário instalar pandas neste primeiro passo.** O catálogo original está em `data/raw/catalogo_candidatos_127.csv`. O CSV foi simplificado para manter apenas as primeiras nove colunas, terminando em `Temas potenciais (não validados)`. A partir de `Grupo de estudo/evento` (inclusive), todas as colunas foram removidas. Os estados de verificação devem ser registados separadamente, sem alterar este catálogo de candidatos.
 
 ## Estrutura do repositório
 
@@ -68,8 +68,8 @@ tests/                    Testes automáticos
 
 - `Data de publicação` é a **data registada no levantamento**, não uma data comprovada por uma auditoria independente.
 - `ano_registado` é preliminar; notícias com mês desconhecido não entram em gráficos mensais como se a cobertura fosse zero.
-- Um grupo de notícias sobre o mesmo relatório **não prova que sejam textos duplicados**. Não remover sem abrir/comparar os artigos.
-- `Frame dominante (humano)` está por anotar. Os `Temas potenciais` não são rótulos validados.
+- Notícias sobre o mesmo acontecimento **não são necessariamente textos duplicados**. A auditoria automática só compara URLs e títulos; não elimina artigos sem revisão humana.
+- O enquadramento dominante humano ainda está por anotar e será guardado na tabela `anotacoes`, **não no CSV de candidatos**. Os `Temas potenciais` não são rótulos validados.
 - O tratamento de dados e eventual mineração de texto dependem de **permissões e da avaliação jurídica aplicável**.
 - Não guardar nem publicar textos integrais de notícias sem uma base legal/autorizações apropriadas.
 - O corpus e a amostra anotada só serão definidos em articulação com os orientadores.

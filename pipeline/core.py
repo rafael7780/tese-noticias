@@ -17,7 +17,17 @@ from difflib import SequenceMatcher
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
-REQUIRED = ("ID", "Fonte", "Título", "URL")
+CATALOG_COLUMNS = (
+    "ID",
+    "Fonte",
+    "Data de publicação",
+    "Ano",
+    "Título",
+    "URL",
+    "Tipo/formato",
+    "Âmbito do acontecimento",
+    "Temas potenciais (não validados)",
+)
 TRACKING_KEYS = {"fbclid", "gclid", "msclkid", "mc_cid", "mc_eid", "igshid", "ref_src"}
 SENSITIVE_GENRES = ("opinião", "opiniao", "premium", "áudio", "audio", "podcast", "entrevista", "especial")
 SCHEMA = """
@@ -132,9 +142,12 @@ def read_candidates(csv_path: Path) -> list[dict[str, str]]:
     with csv_path.open("r", encoding="utf-8-sig", newline="") as fh:
         reader = csv.DictReader(fh)
         cols = reader.fieldnames or []
-        missing = [k for k in REQUIRED if k not in cols]
-        if missing:
-            raise ValueError(f"Colunas em falta no CSV: {missing}")
+        if cols != list(CATALOG_COLUMNS):
+            raise ValueError(
+                "O catálogo deve conter exatamente as 9 colunas previstas, "
+                "de ID até Temas potenciais (não validados). "
+                f"Encontradas: {cols}"
+            )
         return [r for r in reader if any(clean(v) for v in r.values())]
 
 
@@ -166,14 +179,6 @@ def import_candidates(csv_path: Path, database: Path) -> dict:
                 "formato": clean(row.get("Tipo/formato")),
                 "ambito": clean(row.get("Âmbito do acontecimento")),
                 "temas_potenciais": clean(row.get("Temas potenciais (não validados)")),
-                "grupo_evento": clean(row.get("Grupo de estudo/evento")),
-                "origem_recolha": clean(row.get("Origem da recolha")),
-                "estado_triagem": clean(row.get("Estado de triagem")),
-                "evidencia_data": clean(row.get("Evidência da data")),
-                "acesso_texto": clean(row.get("Texto integral")),
-                "direitos_mineracao": clean(row.get("Direitos de mineração")),
-                "notas": clean(row.get("Notas / riscos")),
-                "proxima_verificacao": clean(row.get("Próxima verificação")),
                 "data_parseavel": parseable,
             }
             names = list(items)
@@ -209,7 +214,6 @@ def audit(database: Path, output_dir: Path) -> dict:
 
     by_url = defaultdict(list)
     by_title = defaultdict(list)
-    by_event = defaultdict(list)
     coverage_year = Counter()
     coverage_month = Counter()
     for r in rows:
@@ -217,8 +221,6 @@ def audit(database: Path, output_dir: Path) -> dict:
             by_url[r["url_canonica"]].append(r["id"])
         if r["titulo"]:
             by_title[normalize_title(r["titulo"])].append(r["id"])
-        if r["grupo_evento"]:
-            by_event[r["grupo_evento"]].append(r["id"])
         y = r["ano_registado"]
         coverage_year[(r["fonte"], str(y) if y else "Sem ano")]+=1
         m = (r["data_publicacao_registada"] or "")[:7] or "Sem data completa"
@@ -239,21 +241,19 @@ def audit(database: Path, output_dir: Path) -> dict:
             flags.append("URL_REPETIDA")
         if r["titulo"] and len(by_title[normalize_title(r["titulo"])])>1:
             flags.append("TITULO_NORMALIZADO_REPETIDO")
-        if r["grupo_evento"] and len(by_event[r["grupo_evento"]])>1:
-            flags.append("MESMO_EVENTO_VERIFICAR_TEXTO")
         if any(s in (r["formato"] or "").casefold() for s in SENSITIVE_GENRES):
             flags.append("FORMATO_REVER")
         if not r["data_verificada"]:
             flags.append("DATA_NAO_VALIDADA_NA_FONTE")
         if not r["elegibilidade_validada"]:
             flags.append("ELEGIBILIDADE_NAO_VALIDADA")
-        if "por confirmar" in (r["direitos_mineracao"] or "").casefold():
+        # O catálogo simplificado não contém direitos; por defeito, exigem confirmação.
+        if not (r["direitos_mineracao"] or "").strip() or "por confirmar" in (r["direitos_mineracao"] or "").casefold():
             flags.append("DIREITOS_PENDENTES")
         flagged.append({
             "ID":r["id"],"Fonte":r["fonte"],"Data_registada":r["data_publicacao_registada"] or "",
             "Ano_registado":r["ano_registado"] or "", "Título":r["titulo"],
-            "URL":r["url"],"Formato":r["formato"],"Estado_triagem":r["estado_triagem"],
-            "Grupo_evento":r["grupo_evento"],"Alertas":";".join(flags),
+            "URL":r["url"],"Formato":r["formato"],"Alertas":";".join(flags),
             "Revisao_manual":"Pendente",
         })
 
@@ -262,10 +262,8 @@ def audit(database: Path, output_dir: Path) -> dict:
         for key, ids in mapping.items():
             if len(ids)>1:
                 pairs.append({"Tipo":kind,"IDs":";".join(sorted(ids)),"Chave":key})
-    for group, ids in by_event.items():
-        if len(ids)>1:
-            pairs.append({"Tipo":"MESMO_ESTUDO_OU_EVENTO","IDs":";".join(sorted(ids)),"Chave":group})
-    # Nota: proximidade editorial não implica duplicação de conteúdo. Revisão humana obrigatória.
+    # Coincidências de URL ou título são indícios; a confirmação requer revisão humana.
+    # O catálogo deixou de ter 'Grupo de estudo/evento': não inferir duplicados por evento.
 
     csv_out(output_dir/"auditoria_candidatos.csv",flagged,list(flagged[0]))
     csv_out(output_dir/"cobertura_por_ano.csv",[
@@ -290,7 +288,7 @@ def audit(database: Path, output_dir: Path) -> dict:
         "elegibilidade_validada":sum(bool(r["elegibilidade_validada"]) for r in rows),
         "textos_integrais_armazenados":sum(bool(r["texto_integral_armazenado"]) for r in rows),
         "alertas_por_tipo":dict(sorted(issues.items())),
-        "grupos_duplicados_ou_mesmo_evento":len(pairs),
+        "grupos_coincidencias_url_ou_titulo":len(pairs),
         "NOTA":"Metadados exploratórios, sem validação de URLs/datas/autorizações. Não interpretar como corpus definitivo.",
     }
     (output_dir/"resumo_auditoria.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

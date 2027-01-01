@@ -24,7 +24,7 @@ Unidade principal: notícia online em **meios noticiosos portugueses selecionado
 
 ## 4. Auditoria inicial
 
-Executar `python3 -m pipeline.cli tudo`. Abrir `outputs/auditoria_candidatos.csv` e validar começando pelos itens com `DATA_COMPLETA_EM_FALTA`, `FORMATO_REVER` e `MESMO_EVENTO_VERIFICAR_TEXTO`.
+Executar `python3 -m pipeline.cli tudo`. Abrir `outputs/auditoria_candidatos.csv` e validar começando pelos itens com `DATA_COMPLETA_EM_FALTA`, `FORMATO_REVER`, `URL_REPETIDA` e `TITULO_NORMALIZADO_REPETIDO`.
 
 O programa só identifica **alertas**. Nenhum alerta constitui exclusão automática. A ausência de registos num mês não prova ausência de notícias: pode representar cobertura histórica inexistente ou pesquisa incompleta.
 
@@ -35,3 +35,7 @@ Se autorizado e tecnicamente possível, testar pesquisa histórica no Arquivo.pt
 ## 6. Ponto de decisão G1
 
 Apresentar a docentes: matriz fonte×mês, n.º de artigos rastreáveis e elegíveis, género editorial, percentagem de datas comprovadas, estado de acesso, situação jurídica e duplicados. Decidir fontes/períodos/unidade textual. Sem cobertura suficiente, rever o desenho.
+
+## 7. Catálogo simplificado (2027-01-01)
+
+O ficheiro `data/raw/catalogo_candidatos_127.csv` contém apenas as 9 colunas até `Temas potenciais (não validados)`, inclusive. A coluna `Grupo de estudo/evento` e todas as posteriores foram removidas. As verificações de elegibilidade, direitos de utilização, proveniência e anotação humana devem ser mantidas em registos separados. A ausência desses campos no catálogo **não equivale a validação**. Identificar vários artigos sobre o mesmo evento requer agora comparação manual.
