@@ -1,6 +1,6 @@
 # Livro de códigos — proposta v0.1 (NÃO validada)
 
-A validar com a Prof.ª Luísa Domingues e Prof. Ricardo Abreu antes de anotar o conjunto definitivo.
+A validar com a Prof.ª Luísa Domingues e Prof. Ricardo Abreu.
 
 ## A. Enquadramento dominante por artigo
 
