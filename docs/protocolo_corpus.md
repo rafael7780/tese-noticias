@@ -1,41 +1,51 @@
-# Protocolo de constituição do corpus — versão 0.1 (a aprovar)
+# Protocolo de constituição do corpus — versão 0.1 (a validar)
 
-## 1. Objeto e unidade
+## 1. Objeto e unidade de análise
 
-Unidade principal: notícia online em **meios noticiosos portugueses selecionados** sobre o impacto da IA no emprego, organização do trabalho, produtividade profissional, profissões ou competências/formação profissional. Não mede atitudes dos leitores nem níveis de literacia da população.
+Nesta dissertação, pretendo estudar notícias online publicadas em **meios noticiosos portugueses selecionados** sobre inteligência artificial e trabalho. Considero temas como emprego, profissões, organização do trabalho, produtividade profissional, formação e competências. A unidade principal será o **artigo noticioso**; quando houver texto autorizado, poderei analisar também os parágrafos.
 
-## 2. Critérios provisórios
+Não pretendo medir opiniões dos leitores nem níveis efetivos de literacia em IA.
 
-**Candidato a incluir:** notícia em português, fonte jornalística identificável, referência substantiva à IA **e** consequências ou competências relacionadas com o trabalho, data e URL rastreáveis.
+## 2. Critérios provisórios que proponho
 
-**Rever/excluir conforme protocolo definitivo:** artigo só sobre IA sem relação com trabalho; publicidade; opinião; áudio com texto insuficiente; duplicação de peça de agência; notícia fora do âmbito temporal aprovado. A entrevista e o especial requerem decisão explícita — não excluir automaticamente.
+**Inclusão:** vou considerar notícias em português, de fonte jornalística identificável, com ligação substantiva tanto à IA como ao trabalho e com URL e data de publicação rastreáveis.
 
-**Período:** prioritariamente 2023–2026, aberto a extensão histórica se houver cobertura justificável. A orientadora sugeriu não fixar o período no título até validação de dados.
+**Revisão ou exclusão:** vou reexaminar artigos sem ligação ao trabalho, publicidade, opinião, formatos áudio sem transcrição suficiente, textos de agência efetivamente duplicados e notícias fora do período aprovado. As entrevistas e os especiais não serão excluídos sem uma decisão metodológica fundamentada.
 
-## 3. Colunas a confirmar manualmente
+**Período:** darei prioridade a **2023–2026** e considerarei anos anteriores se encontrar cobertura histórica comparável. Não fixarei o período definitivo antes de confirmar a viabilidade dos dados com os orientadores.
 
-- ID, fonte/edição, título literal, autor/editoria quando disponível, URL original.
-- Data **de publicação** comprovada no site ou documento original; data de captura do Arquivo.pt anotada **separadamente**.
-- Tipo editorial; ligação à IA e ao trabalho; extensão do texto disponível.
-- Idioma, país/contexto da notícia e meio português que a publicou.
-- Estado do acesso e condição/licença para armazenamento/mineração e divulgação.
-- Identificador de notícias potencialmente repetidas (mesma agência/texto) e de artigos **diferentes** sobre o mesmo evento.
-- Decisão de inclusão; motivo documentado; responsável e data da verificação.
+## 3. Como vou validar os registos
+
+Para cada artigo, pretendo verificar e registar separadamente:
+
+- Identificador, fonte, título, URL e tipo editorial;
+- Data efetiva de publicação e, se existir, data de captura no Arquivo.pt;
+- Relação com a IA e o mercado de trabalho;
+- Disponibilidade de texto integral, lead ou título;
+- Condições de armazenamento, mineração e divulgação;
+- Existência de duplicação real de conteúdo ou apenas cobertura do mesmo acontecimento;
+- Decisão de inclusão, justificação, responsável e data da verificação.
+
+Não colocarei estes campos suplementares no CSV original de candidatos: vou registá-los num ficheiro/tabela própria de auditoria.
 
 ## 4. Auditoria inicial
 
-Executar `python3 -m pipeline.cli tudo`. Abrir `outputs/auditoria_candidatos.csv` e validar começando pelos itens com `DATA_COMPLETA_EM_FALTA`, `FORMATO_REVER`, `URL_REPETIDA` e `TITULO_NORMALIZADO_REPETIDO`.
+Executo `python3 -m pipeline.cli tudo` e analiso os resultados em `outputs/auditoria_candidatos.csv`. Começarei pelos alertas `DATA_COMPLETA_EM_FALTA`, `FORMATO_REVER`, `URL_REPETIDA` e `TITULO_NORMALIZADO_REPETIDO`.
 
-O programa só identifica **alertas**. Nenhum alerta constitui exclusão automática. A ausência de registos num mês não prova ausência de notícias: pode representar cobertura histórica inexistente ou pesquisa incompleta.
+Interpreto os alertas como **prioridades de verificação**, nunca como exclusões automáticas. A falta de registos num mês poderá refletir uma pesquisa incompleta ou falhas do arquivo.
 
 ## 5. Arquivo.pt
 
-Se autorizado e tecnicamente possível, testar pesquisa histórica no Arquivo.pt, preservando URL original, data de captura e data de publicação separadas. A presença de uma captura não autoriza por si só a reutilização irrestrita de texto. Documentação: https://arquivo.pt/api-docs/.
+Pretendo testar a pesquisa histórica do Arquivo.pt e distinguir a **data de publicação** da **data de captura**. A existência de uma página arquivada não constitui autorização automática para reutilizar o texto.
+
+Documentação técnica: https://arquivo.pt/api-docs/.
 
 ## 6. Ponto de decisão G1
 
-Apresentar a docentes: matriz fonte×mês, n.º de artigos rastreáveis e elegíveis, género editorial, percentagem de datas comprovadas, estado de acesso, situação jurídica e duplicados. Decidir fontes/períodos/unidade textual. Sem cobertura suficiente, rever o desenho.
+Vou apresentar aos orientadores uma matriz fonte × mês, a proporção de datas verificadas, o número de artigos elegíveis, os formatos disponíveis, as condições de utilização e eventuais duplicados. Com base nestes resultados, definirei as fontes, o período e a unidade textual a utilizar.
 
-## 7. Catálogo simplificado (2027-01-01)
+## 7. Estrutura atual do catálogo
 
-O ficheiro `data/raw/catalogo_candidatos_127.csv` contém apenas as 9 colunas até `Temas potenciais (não validados)`, inclusive. A coluna `Grupo de estudo/evento` e todas as posteriores foram removidas. As verificações de elegibilidade, direitos de utilização, proveniência e anotação humana devem ser mantidas em registos separados. A ausência desses campos no catálogo **não equivale a validação**. Identificar vários artigos sobre o mesmo evento requer agora comparação manual.
+Optei por manter no ficheiro `data/raw/catalogo_candidatos_127.csv` **apenas 9 colunas**, terminando em `Temas potenciais (não validados)`. Removi `Grupo de estudo/evento` e todas as colunas seguintes, sem eliminar nenhuma das 127 notícias candidatas.
+
+Esta simplificação **não significa que as datas, os direitos ou os enquadramentos já estejam validados**. Vou registar essas verificações em tabelas distintas, preservando a rastreabilidade das decisões.

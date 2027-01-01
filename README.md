@@ -1,41 +1,40 @@
 # Enquadramentos da inteligência artificial no trabalho em meios noticiosos portugueses
 
-**Dissertação — MSc Business Analytics (ISCTE)**  
-**Orientação:** Prof.ª Luísa Domingues e Prof. Ricardo Abreu  
-**Tema:** oportunidades, riscos e competências na representação noticiosa da IA e do trabalho.
+**Dissertação — Mestrado em Business Analytics (ISCTE)**  
+**Orientação:** Prof.ª Luísa Domingues e Prof. Ricardo Abreu
 
-> **Estado: Fase 1 — auditoria de um levantamento exploratório.** Os 127 registos são **notícias candidatas** e não constituem um corpus validado. O programa não verifica websites em tempo real, não obtém textos integrais, não calcula enquadramentos a partir de títulos e não avalia direitos automaticamente.
+## Objetivo da minha investigação
 
-## O que já faz este projeto
+Nesta dissertação, pretendo analisar como meios noticiosos portugueses selecionados enquadram a inteligência artificial (IA) no contexto do trabalho. Procuro distinguir três dimensões principais: **oportunidades, riscos e competências**. Quero também perceber como estes enquadramentos variam entre fontes e ao longo do tempo, sem confundir o discurso noticioso com os níveis efetivos de literacia em IA da população.
 
-- Importa o catálogo de 127 notícias e **9 colunas**, sem bibliotecas externas, usando apenas Python 3.10+.
-- Cria uma base **SQLite**, com tabelas `artigos`, `paragrafos` e `anotacoes`.
-- Preserva anotações já introduzidas ao atualizar metadados de artigos existentes.
-- Identifica datas em falta, formatos a rever e coincidências de URLs ou títulos. A revisão de notícias sobre o mesmo evento continua a exigir comparação humana.
-- Calcula cobertura exploratória **por fonte × ano** e **por fonte × mês**.
-- Gera CSVs de revisão manual e JSON de resumo, sem declarar os textos verificados.
-- Inclui testes automatizados para as operações principais.
+**Estado atual:** estou na fase de organização e auditoria de um levantamento exploratório. O catálogo contém **127 notícias candidatas**, ainda não validadas como corpus científico. Não confirmei individualmente a data, a elegibilidade, a disponibilidade do texto integral nem os direitos de utilização de todos os registos.
 
-## Começar (macOS, Linux ou Windows)
+## O que já tenho implementado
 
-1. Descarregar e descompactar o projeto numa pasta do computador.
-2. Abrir o terminal nessa pasta.
-3. Verificar que o Python está instalado: `python3 --version` (no Windows, pode ser `py --version`).
-4. Executar:
+Organizei um primeiro pipeline em Python 3.10+ que:
+
+- Importa as **127 notícias candidatas** do ficheiro CSV, com **9 colunas**;
+- Cria uma base de dados **SQLite** com tabelas para artigos, parágrafos e anotações;
+- Preserva anotações existentes quando os metadados são novamente importados;
+- Identifica datas incompletas, formatos a rever e possíveis coincidências de URL ou título;
+- Produz contagens exploratórias por fonte, ano e mês;
+- Exporta ficheiros para apoiar a revisão manual;
+- Dispõe de testes automáticos executados pelo GitHub Actions.
+
+Nesta fase, o código **não consulta websites**, não recolhe textos integrais, não atribui automaticamente enquadramentos e não determina se a mineração de textos é legalmente permitida.
+
+## Como executo o projeto
+
+Depois de descarregar o repositório, abro um terminal na pasta principal e executo:
 
 ```bash
 python3 -m pipeline.cli tudo
 python3 -m unittest discover -s tests -v
 ```
 
-No Windows, trocar `python3` por `py` se necessário:
+Em Windows, posso substituir `python3` por `py`. Nesta fase, não preciso de instalar bibliotecas externas.
 
-```powershell
-py -m pipeline.cli tudo
-py -m unittest discover -s tests -v
-```
-
-Os ficheiros gerados estarão em:
+Depois da execução, obtenho:
 
 ```text
 data/processed/corpus_ia_trabalho.sqlite
@@ -46,46 +45,43 @@ outputs/grupos_possiveis_duplicados.csv
 outputs/resumo_auditoria.json
 ```
 
-**Não é necessário instalar pandas neste primeiro passo.** O catálogo original está em `data/raw/catalogo_candidatos_127.csv`. O CSV foi simplificado para manter apenas as primeiras nove colunas, terminando em `Temas potenciais (não validados)`. A partir de `Grupo de estudo/evento` (inclusive), todas as colunas foram removidas. Os estados de verificação devem ser registados separadamente, sem alterar este catálogo de candidatos.
-
-## Estrutura do repositório
+## Organização do repositório
 
 ```text
-pipeline/                 Código da importação e auditoria
-  core.py
-  cli.py
-data/raw/                 Catálogo recebido; metadados candidatos
-  catalogo_candidatos_127.csv
-data/processed/           Base SQLite (gerada, NÃO publicada)
-docs/                     Protocolo, livro de códigos e decisões
-outputs/                  Relatórios reproduzíveis (gerados)
-reports/                  Síntese da auditoria inicial
-tests/                    Testes automáticos
-.github/workflows/        CI para correr os testes
+data/raw/              Catálogo original de metadados candidatos
+data/processed/        Base SQLite gerada (não publicada)
+pipeline/              Código de importação e auditoria
+tests/                 Testes do pipeline
+docs/                  Protocolo, livro de códigos e decisões científicas
+reports/               Síntese da auditoria preliminar
+outputs/               Resultados gerados localmente
+.github/workflows/     Execução automática dos testes
 ```
 
-## Interpretar corretamente os resultados
+O catálogo `data/raw/catalogo_candidatos_127.csv` contém apenas as colunas desde `ID` até `Temas potenciais (não validados)`, inclusive. Retirei `Grupo de estudo/evento` e todas as colunas seguintes. Vou guardar os estados de revisão e as futuras anotações **separadamente**, sem alterar a lista original de candidatos.
 
-- `Data de publicação` é a **data registada no levantamento**, não uma data comprovada por uma auditoria independente.
-- `ano_registado` é preliminar; notícias com mês desconhecido não entram em gráficos mensais como se a cobertura fosse zero.
-- Notícias sobre o mesmo acontecimento **não são necessariamente textos duplicados**. A auditoria automática só compara URLs e títulos; não elimina artigos sem revisão humana.
-- O enquadramento dominante humano ainda está por anotar e será guardado na tabela `anotacoes`, **não no CSV de candidatos**. Os `Temas potenciais` não são rótulos validados.
-- O tratamento de dados e eventual mineração de texto dependem de **permissões e da avaliação jurídica aplicável**.
-- Não guardar nem publicar textos integrais de notícias sem uma base legal/autorizações apropriadas.
-- O corpus e a amostra anotada só serão definidos em articulação com os orientadores.
+## Como interpreto estes dados
 
-## Próximas tarefas
+- Trato datas e anos registados como **preliminares**, não como datas confirmadas numa auditoria independente.
+- Não considero duas notícias duplicadas apenas por abordarem o mesmo estudo ou acontecimento. Comparo URLs, títulos e, quando autorizado, os próprios textos.
+- Não uso a coluna `Temas potenciais (não validados)` como anotação humana nem como verdade de referência para modelos.
+- Não considero a ausência de notícias num mês prova de ausência de cobertura jornalística.
+- Não divulgo textos integrais protegidos por direitos de autor sem base legal ou autorização adequada.
+- Apresentarei conclusões sobre os **meios selecionados e a cobertura disponível**, não sobre toda a imprensa portuguesa.
 
-1. Auditar URLs, datas de publicação, formato e direitos, dando prioridade a anos e fontes mal cobertos.
-2. Aprovar critérios de inclusão/exclusão e normalização dos nomes dos meios.
-3. Elaborar e testar o manual de codificação (frame dominante/artigo; presença por parágrafo; atores).
-4. Fazer anotação humana independente numa subamostra e medir concordância.
-5. Só depois: separar dados por **artigo** para treino/teste e testar TF-IDF, Albertina e LLM local, se viáveis.
+## Próximos passos que pretendo executar
 
-Consulta `docs/protocolo_corpus.md`, `docs/livro_codigos_v0.md` e `docs/plano_etapas.md`.
+1. Confirmar URLs, datas, formatos, elegibilidade e condições de utilização dos textos.
+2. Rever com os orientadores a seleção das fontes e a cobertura temporal.
+3. Definir o manual de codificação por artigo, parágrafo e ator.
+4. Anotar uma amostra humana e, quando possível, avaliar a concordância entre anotadores.
+5. Comparar um baseline TF-IDF com modelos avançados, incluindo Albertina PT-PT e eventualmente um LLM local, se os dados e recursos o permitirem.
+6. Analisar a evolução temporal e desenvolver um dashboard exploratório para o Observatório.
 
-## Publicação no GitHub
+Os critérios preliminares estão em `docs/protocolo_corpus.md` e `docs/livro_codigos_v0.md`; o planeamento está em `docs/plano_etapas.md`.
 
-Recomenda-se **repositório privado** até esclarecer direitos e partilha. O ficheiro `.gitignore` exclui bases geradas, eventuais textos privados, saídas automáticas e credenciais. O catálogo contém **apenas metadados** e ainda exige validação.
+## Integridade científica e utilização de IA
 
-**Investigação académica em desenvolvimento; não divulgar resultados descritivos como inferência sobre toda a imprensa portuguesa.**
+Durante o desenvolvimento, poderei recorrer a ferramentas de IA para apoiar a programação, a revisão e a organização de documentação. Vou verificar criticamente o código e os resultados e declarar essa utilização conforme as regras do ISCTE. Não apresentarei verificações automáticas como se fossem anotações humanas independentes nem resultados provisórios como conclusões definitivas.
+
+**O repositório contém apenas metadados e código de uma investigação em desenvolvimento. Recomendo mantê-lo privado até esclarecer as condições de partilha.**

@@ -1,38 +1,40 @@
-# Livro de códigos — proposta v0.1 (NÃO validada)
+# Livro de códigos — proposta v0.1 (por validar)
 
-A validar com a Prof.ª Luísa Domingues e Prof. Ricardo Abreu.
+Pretendo discutir e validar esta proposta com a Prof.ª Luísa Domingues e o Prof. Ricardo Abreu. Ainda **não atribuí rótulos humanos validados** às 127 notícias candidatas.
 
 ## A. Enquadramento dominante por artigo
 
-Selecionar **um** enquadramento principal quando o texto dá uma ênfase inequívoca:
+Para cada notícia cujo texto esteja disponível em condições adequadas, pretendo identificar o enquadramento que recebe maior destaque:
 
-- **Oportunidade:** IA apresentada sobretudo como facilitadora do trabalho, produtividade, novas tarefas/profissões, inovação ou crescimento de emprego.
-- **Risco:** IA apresentada sobretudo como ameaça ao emprego, substituição de tarefas, precariedade, desigualdades ou impactos negativos laborais.
-- **Competências:** IA apresentada sobretudo como necessidade de formação, requalificação, aprendizagem ou literacia para uso responsável/profissional.
-- **Misto/sem dominante:** equilíbrio real entre dois ou mais frames; necessita exemplos e regras específicas.
-- **Indeterminado:** não há informação textual suficiente para decidir, ou a notícia não permite inferência segura.
+- **Oportunidade:** a IA surge principalmente associada a produtividade, inovação, melhoria de tarefas, novas profissões ou criação de emprego.
+- **Risco:** a IA é enquadrada principalmente como fonte de substituição laboral, precariedade, desigualdades ou outros impactos negativos no trabalho.
+- **Competências:** a notícia enfatiza sobretudo formação, requalificação, aprendizagem ou literacia para usar IA profissionalmente.
+- **Misto/sem dominante:** dois ou mais enquadramentos recebem atenção comparável; precisarei de testar regras e exemplos.
+- **Indeterminado:** o texto disponível não permite uma decisão suficientemente fundamentada.
 
-**Regra experimental:** avaliar título/lead, narrativa principal, citações enfatizadas e conclusão. Não escolher o dominante pela simples presença de palavras nem pela contagem cega dos parágrafos. Registrar excerto curto *apenas quando a utilização é autorizada*; alternativa: indicar posição do parágrafo sem copiar texto.
+**Critério que proponho testar:** analisar o título, o lead, o desenvolvimento da notícia, as citações destacadas e a conclusão. Não vou escolher o enquadramento dominante apenas pela contagem de palavras ou parágrafos.
 
-## B. Presença por parágrafo (multirrótulo)
+## B. Presença por parágrafo
 
-Para cada parágrafo: `oportunidade`, `risco`, `competencias` = `1` (presente), `0` (ausente) ou `NA` (texto indisponível/ambíguo). Um parágrafo pode ter mais de um `1`. O parágrafo não é observação independente do artigo para divisão treino/teste.
+Em cada parágrafo, pretendo registar a presença de três dimensões: `oportunidade`, `risco` e `competencias`.
 
-## C. Fonte/ator
+Usarei provisoriamente `1` para presença, `0` para ausência e `NA` para texto indisponível ou decisão impossível. Um parágrafo poderá receber mais de um rótulo. Ao dividir os dados para treino/teste, manterei os parágrafos de um mesmo artigo no mesmo conjunto.
 
-**Meio noticioso**: ECO, RTP, etc. É diferente de **ator citado**.
+## C. Meio noticioso e fonte/ator
 
-**Ator citado/enunciador** (categorias candidatas): investigadores/universidades; empresas/empregadores; trabalhadores; sindicatos/representantes; Governo/reguladores; consultoras; organizações internacionais; jornalista/narrador; outro; não identificável.
+Vou distinguir o **meio que publica** a notícia do **ator que apresenta determinada perspetiva**.
 
-Um artigo pode citar vários atores. Atores devem ser ligados ao parágrafo/alegação quando possível; não atribuir automaticamente ao jornal todas as posições de um entrevistado.
+As categorias de ator que pretendo testar incluem: investigadores/universidades, empresas/empregadores, trabalhadores, sindicatos, Governo/reguladores, consultoras, organizações internacionais, jornalista/narrador, outro e não identificável.
 
-## D. Processo de validação
+Não atribuirei automaticamente ao jornal todas as posições expressas pelos intervenientes citados.
 
-1. Elaborar definições e exemplos positivos e negativos fundamentados em literatura.
-2. Cada anotador codifica uma subamostra **independentemente**, sem consultar pré-rótulos de IA.
-3. Identificar confusões, decidir o tratamento de categorias raras, mistos e ambíguos.
-4. Medir acordo (Cohen κ por tarefa pertinente, quando houver dois anotadores); relatar também prevalência e acordo bruto.
-5. Rever categorias com orientadores; congelar uma versão; reanotar se as definições mudarem substantivamente.
-6. Separar amostras de treino/validação/teste **por artigo e por grupo de textos duplicados**.
+## D. Como pretendo validar a codificação
 
-**Não foram atribuídos aqui novos rótulos a notícias reais.**
+1. Vou fundamentar as definições na literatura e recolher exemplos positivos, negativos e ambíguos.
+2. Aplicarei o manual a um piloto, sem transformar os temas sugeridos pelo levantamento em rótulos humanos.
+3. Registarei desacordos e reverei as regras de decisão.
+4. Procurarei uma segunda anotação independente de uma subamostra e calcularei a concordância com métricas adequadas, quando viável.
+5. Submeterei as alterações aos orientadores e fixarei uma versão estável do manual.
+6. Farei a separação de treino, validação e teste por artigo, evitando contaminação por duplicados.
+
+**Esta versão é um instrumento de trabalho; não constitui ainda uma taxonomia validada.**

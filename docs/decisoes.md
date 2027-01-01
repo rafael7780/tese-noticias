@@ -1,17 +1,18 @@
-# Registo de decisões científicas
+# Registo das decisões metodológicas da minha dissertação
 
 ## 2027-01-01 — início técnico
 
-- O catálogo inicial contém 127 **candidatas**, não corpus elegível.
-- Não inferir frames nem licenças por título ou URL.
-- Não eliminar automaticamente notícias que tratam do mesmo relatório; avaliar se o texto é cópia ou cobertura editorial distinta.
-- Não guardar textos integrais no GitHub sem autorização.
-- Datas registadas não são datas **verificadas**: reportar separadamente.
-- A estrutura prevê artigo, parágrafo e anotação humana independentes.
-- Próxima decisão a discutir: fontes, intervalo temporal e unidade textual conforme cobertura obtida.
+- Parti de um levantamento exploratório com **127 notícias candidatas**. Ainda não o considero um corpus validado.
+- Decidi não inferir automaticamente enquadramentos, datas verificadas ou direitos de utilização a partir do título ou do URL.
+- Não eliminarei uma notícia apenas porque trata do mesmo relatório que outra; verificarei se existe duplicação efetiva de conteúdo.
+- Não armazenarei textos integrais de notícias no GitHub sem uma base legal ou autorização adequada.
+- Mantive a estrutura de dados preparada para artigos, parágrafos e anotações humanas independentes.
+- Vou discutir as fontes, o período e a unidade textual com os orientadores após a auditoria.
 
 ## 2027-01-01 — simplificação do catálogo
 
-- Por indicação do investigador, o catálogo bruto passou de 19 para 9 colunas. Foi removida `Grupo de estudo/evento` e todas as colunas seguintes, sem eliminar nenhuma das 127 candidatas.
-- A auditoria mantém alertas para datas, formatos e coincidências de URL/título, mas deixa de presumir grupos de um mesmo evento a partir de uma coluna ausente.
-- As validações de direitos, elegibilidade e classificação permanecem pendentes e deverão ser documentadas separadamente.
+- Reduzi o catálogo original de **19 para 9 colunas**: removi `Grupo de estudo/evento` e todas as colunas posteriores.
+- Mantive as **127 notícias candidatas**, sem eliminar registos.
+- Atualizei o pipeline para continuar a detetar datas incompletas, formatos a rever e coincidências de URL ou título.
+- Decidi documentar elegibilidade, direitos de utilização e anotações **fora do CSV original**.
+- A validação científica destas informações continua pendente.
